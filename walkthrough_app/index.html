@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LeetCode Walkthrough Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Animated Interview Prep</p>
+          <h1>LeetCode Walkthrough Studio</h1>
+          <p class="hero-text">
+            Turn a coding problem into a crisp visual story with examples,
+            intuition, algorithm steps, dry run playback, and complexity cards.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <label class="field" for="problem-select">
+            <span class="field-label">Choose a walkthrough</span>
+            <div class="select-wrap">
+              <select id="problem-select" aria-label="Choose a LeetCode problem walkthrough"></select>
+            </div>
+          </label>
+
+          <div class="hero-nav">
+            <button id="prev-section" class="ghost-button" type="button">Previous Scene</button>
+            <button id="next-section" class="primary-button" type="button">Next Scene</button>
+          </div>
+
+          <div class="story-meter">
+            <div class="story-meter-top">
+              <span id="section-label">Problem</span>
+              <span id="scene-count">1 / 6</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <span id="meter-fill" class="meter-fill"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="stage panel">
+          <div class="stage-header">
+            <div id="problem-meta" class="problem-meta"></div>
+            <div id="section-tabs" class="section-tabs" role="tablist" aria-label="Walkthrough scenes"></div>
+          </div>
+
+          <div id="scene-host" class="scene-host" aria-live="polite"></div>
+        </section>
+
+        <aside class="sidebar panel">
+          <div class="sidebar-block">
+            <p class="mini-label">Scene Lens</p>
+            <h2 id="sidebar-title">Problem Setup</h2>
+            <p id="sidebar-text" class="sidebar-text">
+              The current scene frames the problem in plain language before the animation begins.
+            </p>
+          </div>
+
+          <div class="sidebar-block compact-grid">
+            <div class="metric-pill">
+              <span>Scenes</span>
+              <strong id="sidebar-scenes">6</strong>
+            </div>
+            <div class="metric-pill">
+              <span>Algorithm Steps</span>
+              <strong id="sidebar-steps">0</strong>
+            </div>
+            <div class="metric-pill">
+              <span>Dry Run Frames</span>
+              <strong id="sidebar-frames">0</strong>
+            </div>
+            <div class="metric-pill">
+              <span>Complexity</span>
+              <strong id="sidebar-complexity">O(1)</strong>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <p class="mini-label">Dry Run Playback</p>
+            <div class="step-status">
+              <strong id="step-indicator">Step 1</strong>
+              <span id="step-caption">Jump to the Dry Run scene to animate internal state changes.</span>
+            </div>
+
+            <div class="inline-controls">
+              <button id="prev-step" class="ghost-button" type="button">Back Step</button>
+              <button id="toggle-play" class="primary-button" type="button">Play</button>
+              <button id="next-step" class="ghost-button" type="button">Next Step</button>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <p class="mini-label">Built For</p>
+            <ul class="feature-list">
+              <li>Clear section-by-section storytelling</li>
+              <li>Animated arrays, maps, stacks, and pointers</li>
+              <li>Reusable data model for adding more problems</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <section class="video-studio panel">
+        <div class="video-header">
+          <div>
+            <p class="mini-label">Video Studio</p>
+            <h2>Export An Animated Explainer</h2>
+            <p class="video-copy">
+              Build a silent 1280x720 walkthrough video with timed captions, smooth transitions,
+              algorithm highlights, and dry run state animations.
+            </p>
+          </div>
+
+          <div class="video-actions">
+            <button id="preview-video" class="ghost-button" type="button">Preview Storyboard</button>
+            <button id="export-video" class="primary-button" type="button">Export WebM</button>
+            <button id="stop-video" class="ghost-button" type="button" disabled>Stop</button>
+          </div>
+        </div>
+
+        <div class="video-meta-row">
+          <div class="video-meta-card">
+            <span class="mini-label">Selected Export</span>
+            <strong id="video-meta">Two Sum • 1280x720 • WebM</strong>
+          </div>
+          <div class="video-meta-card">
+            <span class="mini-label">Current Scene</span>
+            <strong id="video-phase">Poster Frame</strong>
+          </div>
+        </div>
+
+        <div class="video-frame">
+          <canvas
+            id="video-canvas"
+            class="video-canvas"
+            width="1280"
+            height="720"
+            aria-label="Video preview canvas"
+          ></canvas>
+        </div>
+
+        <div class="video-status-strip">
+          <div>
+            <p class="mini-label">Export Status</p>
+            <strong id="video-status">Ready to render a walkthrough video.</strong>
+          </div>
+
+          <div class="video-progress">
+            <div class="video-progress-top">
+              <span id="video-progress-label">Idle</span>
+              <span id="video-progress-value">0%</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <span id="video-progress-fill" class="meter-fill"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        A static frontend built with plain HTML, CSS, and JavaScript so it can run locally without extra setup.
+      </footer>
+    </div>
+
+    <script src="problem-data.js"></script>
+    <script src="catalog-problems.js"></script>
+    <script src="app.js"></script>
+    <script src="video-export.js"></script>
+  </body>
+</html>
